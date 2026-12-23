@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Caterers — Mysuru | Sample Website & Quote Demo by Samarth</title>
+  <meta name="description" content="Sample preview with menu gallery, per-plate quote calculator, and booking tracker." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shree Caterers Mysuru — Interactive Website Preview" />
+  <meta property="og:description" content="Sample preview with menu gallery, per-plate quote calculator, and booking tracker." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%236D1A23'/%3E%3Cpath d='M20 6C17.5 9.5 16 12.2 16 14.5C16 16.7 17.8 18.5 20 18.5C22.2 18.5 24 16.7 24 14.5C24 12.2 22.5 9.5 20 6Z' fill='%23F3E3C8'/%3E%3Cpath d='M12.5 16.5C15 16.5 17.5 17.8 18.8 19.8C16.2 20 13.6 19 12.5 16.5Z' fill='%237FB594'/%3E%3Cpath d='M27.5 16.5C25 16.5 22.5 17.8 21.2 19.8C23.8 20 26.4 19 27.5 16.5Z' fill='%237FB594'/%3E%3Cpath d='M14 20.5H26L25 22.8C28.2 24.4 29.8 27.4 28.6 30.8C27.5 33.4 24.2 35 20 35C15.8 35 12.5 33.4 11.4 30.8C10.2 27.4 11.8 24.4 15 22.8L14 20.5Z' stroke='%23F3E3C8' stroke-width='1.8' stroke-linejoin='round' fill='%23C87D20'/%3E%3C/svg%3E" />
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans + Noto Sans Kannada fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF7F0',
+            ivoryDark: '#F3ECE0',
+            maroon: '#6D1A23',
+            maroonDark: '#4F1219',
+            gold: '#C87D20',
+            goldLight: '#F3E3C8',
+            emeraldLeaf: '#245C3E',
+            emeraldLight: '#E3EFE8',
+            charcoal: '#2B2118',
+            muted: '#6B5B4E',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Noto Sans Kannada"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Kannada"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FBF7F0;
+      color: #2B2118;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+    }
+    /* Subtle heritage gold hairline */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 125, 32, 0.45), transparent);
+    }
+    /* Custom range slider styling */
+    input[type='range'].heritage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6D1A23, #C87D20);
+      outline: none;
+    }
+    input[type='range'].heritage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #FBF7F0;
+      border: 3px solid #6D1A23;
+      box-shadow: 0 2px 6px rgba(43, 33, 24, 0.25);
+      cursor: pointer;
+    }
+    input[type='range'].heritage-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #FBF7F0;
+      border: 3px solid #6D1A23;
+      box-shadow: 0 2px 6px rgba(43, 33, 24, 0.25);
+      cursor: pointer;
+    }
+    /* Smooth view transitions */
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Subtle hero mandala background */
+    .mandala-bg {
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(200, 125, 32, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 12% 80%, rgba(36, 92, 62, 0.07) 0%, transparent 40%);
+    }
+    /* Print styling for clean branded quotation PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1f1712 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #print-quote-sheet {
+        box-shadow: none !important;
+        border: 1px solid #C87D20 !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        width: 100% !important;
+      }
+      @page {
+        margin: 12mm;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-goldLight selection:text-maroon">
+
+  <!-- TOP DEMO PREVIEW RIBBON -->
+  <div class="no-print bg-maroonDark text-ivory text-xs sm:text-[13px] py-2 px-4 text-center border-b border-gold/40">
+    <span class="font-semibold text-goldLight">Sample Demo Preview</span>
+    <span class="mx-1.5 opacity-60">·</span>
+    <span>Prepared by <strong>Samarth</strong> for <strong>Shree Caterers, Mysuru</strong> — Menu rates &amp; booking dates shown are sample placeholders.</span>
+  </div>
+
+  <!-- STICKY NAVIGATION HEADER -->
+  <header class="no-print sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-gold/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Mark -->
+      <a href="#top" onclick="switchView('customer'); return false;" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-full bg-maroon text-goldLight flex items-center justify-center shadow-sm shrink-0 border border-gold/50">
+          <!-- Custom Inline SVG Kalasha & Banana-Leaf Emblem -->
+          <svg viewBox="0 0 40 40" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 6C17.5 9.5 16 12.2 16 14.5C16 16.7 17.8 18.5 20 18.5C22.2 18.5 24 16.7 24 14.5C24 12.2 22.5 9.5 20 6Z" fill="#F3E3C8"/>
+            <path d="M12.5 16.5C15 16.5 17.5 17.8 18.8 19.8C16.2 20 13.6 19 12.5 16.5Z" fill="#7FB594"/>
+            <path d="M27.5 16.5C25 16.5 22.5 17.8 21.2 19.8C23.8 20 26.4 19 27.5 16.5Z" fill="#7FB594"/>
+            <path d="M14 20.5H26L25 22.8C28.2 24.4 29.8 27.4 28.6 30.8C27.5 33.4 24.2 35 20 35C15.8 35 12.5 33.4 11.4 30.8C10.2 27.4 11.8 24.4 15 22.8L14 20.5Z" stroke="#F3E3C8" stroke-width="1.8" stroke-linejoin="round" fill="#C87D20" fill-opacity="0.28"/>
+            <path d="M16 28.5C18.5 29.8 21.5 29.8 24 28.5" stroke="#F3E3C8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-lg text-maroon tracking-tight" data-i18n="brandName">Shree Caterers</div>
+          <div class="text-[11px] uppercase tracking-[0.14em] text-muted font-medium" data-i18n="brandCity">Mysuru · Pure Veg Heritage</div>
+        </div>
+      </a>
+
+      <!-- View Switcher + Language Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
+        <nav class="flex bg-ivoryDark p-1 rounded-full border border-gold/25 flex-1 sm:flex-none" aria-label="Primary View">
+          <button
+            id="nav-customer"
+            onclick="switchView('customer')"
+            class="flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-maroon text-ivory shadow-sm"
+            data-i18n="navCustomer"
+          >
+            Customer Website
+          </button>
+          <button
+            id="nav-owner"
+            onclick="switchView('owner')"
+            class="flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-charcoal hover:text-maroon"
+            data-i18n="navOwner"
+          >
+            Owner Tracker (Demo)
+          </button>
+        </nav>
+
+        <!-- EN | ಕನ್ನಡ Toggle -->
+        <div class="flex items-center bg-ivoryDark rounded-full p-0.5 border border-gold/30 shrink-0" role="group" aria-label="Language toggle">
+          <button
+            id="lang-en"
+            onclick="setLang('en')"
+            class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emeraldLeaf text-ivory transition"
+          >EN</button>
+          <button
+            id="lang-kn"
+            onclick="setLang('kn')"
+            class="px-2.5 py-1 rounded-full text-[11px] font-bold text-charcoal hover:text-emeraldLeaf transition"
+          >ಕನ್ನಡ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: CUSTOMER WEBSITE                                  -->
+  <!-- ========================================================= -->
+  <main id="view-customer" class="no-print fade-in">
+    <!-- HERO SECTION -->
+    <section id="top" class="mandala-bg relative overflow-hidden border-b border-gold/20">
+      <!-- Decorative Corner Mandala SVG -->
+      <svg class="hidden md:block pointer-events-none absolute -right-24 -top-20 w-96 h-96 text-gold/15" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 4"/>
+        <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="0.8"/>
+        <circle cx="100" cy="100" r="46" stroke="currentColor" stroke-width="0.8"/>
+        <path d="M100 12L110 48L100 58L90 48L100 12Z" fill="currentColor" fill-opacity="0.3"/>
+        <path d="M100 188L110 152L100 142L90 152L100 188Z" fill="currentColor" fill-opacity="0.3"/>
+        <path d="M12 100L48 90L58 100L48 110L12 100Z" fill="currentColor" fill-opacity="0.3"/>
+        <path d="M188 100L152 90L142 100L152 110L188 100Z" fill="currentColor" fill-opacity="0.3"/>
+        <path d="M38 38L70 56L64 70L56 70L38 38Z" fill="currentColor" fill-opacity="0.22"/>
+        <path d="M162 38L144 70L130 64L130 56L162 38Z" fill="currentColor" fill-opacity="0.22"/>
+        <path d="M38 162L56 130L70 136L70 144L38 162Z" fill="currentColor" fill-opacity="0.22"/>
+        <path d="M162 162L130 144L136 130L144 130L162 162Z" fill="currentColor" fill-opacity="0.22"/>
+      </svg>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-16 sm:pb-16 relative">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emeraldLight border border-emeraldLeaf/25 text-emeraldLeaf text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emeraldLeaf"></span>
+              <span data-i18n="heroBadge">Pure Veg Heritage Catering · Mysuru</span>
+            </div>
+
+            <h1 class="font-serif font-bold text-3xl sm:text-5xl text-maroon leading-[1.14]" data-i18n="heroTitle">
+              Authentic Mysuru Banana-Leaf Feasts for Weddings &amp; Sacred Occasions
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+              Traditional South Indian vegetarian spreads, warm hospitality, and reliable service for intimate housewarmings up to 1,000+ guest wedding celebrations—with both traditional <em>bale ele oota</em> and modern buffet setups.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a
+                href="#quote-calculator"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroonDark text-ivory font-semibold text-sm sm:text-base shadow-md shadow-maroon/15 transition"
+              >
+                <span data-i18n="ctaQuote">Build Instant Per-Plate Quote</span>
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </a>
+              <button
+                onclick="switchView('owner')"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-ivory hover:bg-goldLight/60 text-maroon border border-gold/60 font-semibold text-sm sm:text-base transition"
+                data-i18n="ctaOwner"
+              >
+                Preview Owner Date Tracker
+              </button>
+            </div>
+          </div>
+
+          <!-- Crisp Inline SVG Banana-Leaf Feast Illustration Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-ivoryDark/80 border border-gold/35 rounded-3xl p-5 sm:p-6 shadow-sm relative">
+              <div class="flex items-center justify-between text-xs text-muted mb-3">
+                <span class="font-semibold text-emeraldLeaf uppercase tracking-wider">Traditional Bale Ele Oota</span>
+                <span class="px-2 py-0.5 rounded-full bg-goldLight text-maroon font-medium">Pure Veg</span>
+              </div>
+              <!-- Stylized Vector Banana Leaf Spread -->
+              <svg viewBox="0 0 380 220" class="w-full h-auto rounded-2xl bg-[#F4ECE0]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized banana-leaf traditional South Indian meal illustration">
+                <!-- Decorative border -->
+                <rect x="6" y="6" width="368" height="208" rx="14" fill="#FBF7F0" stroke="#C87D20" stroke-opacity="0.35" stroke-width="1.5"/>
+                <!-- Banana Leaf shape -->
+                <path d="M26 114C28 52 104 34 210 34C294 34 346 66 356 108C344 156 292 186 202 186C96 186 26 168 26 114Z" fill="#245C3E"/>
+                <path d="M36 114C38 62 110 44 206 44C284 44 334 72 344 108C332 148 282 176 198 176C104 176 38 158 36 114Z" fill="#2E704D"/>
+                <!-- Leaf midrib & veins -->
+                <path d="M30 114C115 112 245 109 352 108" stroke="#8CC0A0" stroke-opacity="0.5" stroke-width="2"/>
+                <path d="M100 112L120 50M145 111L168 46M192 110L215 46M240 109L264 52M286 109L308 66" stroke="#8CC0A0" stroke-opacity="0.22" stroke-width="1.2"/>
+                <path d="M100 112L120 172M145 111L168 174M192 110L215 174M240 109L264 168M286 109L308 152" stroke="#8CC0A0" stroke-opacity="0.22" stroke-width="1.2"/>
+                <!-- Steamed rice & ghee -->
+                <ellipse cx="206" cy="136" rx="52" ry="26" fill="#FAF6EE"/>
+                <ellipse cx="206" cy="132" rx="40" ry="18" fill="#FFFFFF"/>
+                <ellipse cx="206" cy="130" rx="14" ry="8" fill="#F2B84B" fill-opacity="0.85"/>
+                <!-- Top row katori bowls (kosambari, palya, sagu, gojju) -->
+                <circle cx="96" cy="78" r="18" fill="#E8E1D3" stroke="#C87D20" stroke-width="1.2"/>
+                <circle cx="96" cy="78" r="14" fill="#F3D66B"/>
+                <circle cx="144" cy="72" r="18" fill="#E8E1D3" stroke="#C87D20" stroke-width="1.2"/>
+                <circle cx="144" cy="72" r="14" fill="#8D3B26"/>
+                <circle cx="194" cy="70" r="18" fill="#E8E1D3" stroke="#C87D20" stroke-width="1.2"/>
+                <circle cx="194" cy="70" r="14" fill="#C97F2E"/>
+                <circle cx="244" cy="72" r="18" fill="#E8E1D3" stroke="#C87D20" stroke-width="1.2"/>
+                <circle cx="244" cy="72" r="14" fill="#6D1A23"/>
+                <circle cx="292" cy="82" r="17" fill="#E8E1D3" stroke="#C87D20" stroke-width="1.2"/>
+                <circle cx="292" cy="82" r="13" fill="#E99A3B"/>
+                <!-- Holige / Obbattu & Payasa -->
+                <circle cx="102" cy="136" r="22" fill="#E0A53C"/>
+                <circle cx="102" cy="136" r="18" fill="#EBB955"/>
+                <path d="M90 132Q102 126 114 134" stroke="#B67621" stroke-width="1.2" stroke-opacity="0.5"/>
+                <!-- Uddina Vade -->
+                <circle cx="142" cy="148" r="12" fill="#B56E29"/>
+                <circle cx="142" cy="148" r="4" fill="#2E704D"/>
+                <!-- Payasa cup -->
+                <circle cx="292" cy="136" r="19" fill="#E8E1D3" stroke="#C87D20" stroke-width="1.4"/>
+                <circle cx="292" cy="136" r="15" fill="#F6E3BC"/>
+                <circle cx="288" cy="133" r="2.2" fill="#C87D20"/>
+                <circle cx="297" cy="138" r="2" fill="#6D1A23"/>
+                <!-- Salt & Pickle dots -->
+                <circle cx="70" cy="108" r="6" fill="#FFFFFF"/>
+                <circle cx="84" cy="108" r="5" fill="#C0392B"/>
+              </svg>
+              <div class="mt-3 flex items-center justify-between text-xs text-muted">
+                <span>Menu · Instant Quote · WhatsApp Enquiry</span>
+                <span class="font-semibold text-maroon">Mobile Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Objective Highlights Stats Strip -->
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white/75 border border-gold/25 rounded-2xl p-4">
+            <div class="font-serif font-bold text-xl sm:text-2xl text-maroon">1,000+</div>
+            <div class="text-xs sm:text-sm text-muted mt-0.5" data-i18n="stat1">Guest Event Capacity</div>
+          </div>
+          <div class="bg-white/75 border border-gold/25 rounded-2xl p-4">
+            <div class="font-serif font-bold text-xl sm:text-2xl text-gold">4.8★</div>
+            <div class="text-xs sm:text-sm text-muted mt-0.5" data-i18n="stat2">Justdial Rated</div>
+          </div>
+          <div class="bg-white/75 border border-gold/25 rounded-2xl p-4">
+            <div class="font-serif font-bold text-xl sm:text-2xl text-emeraldLeaf">Pure Veg</div>
+            <div class="text-xs sm:text-sm text-muted mt-0.5" data-i18n="stat3">Banana-Leaf &amp; Buffet Setups</div>
+          </div>
+          <div class="bg-white/75 border border-gold/25 rounded-2xl p-4">
+            <div class="font-serif font-bold text-xl sm:text-2xl text-maroon">Mysuru+</div>
+            <div class="text-xs sm:text-sm text-muted mt-0.5" data-i18n="stat4">City &amp; Outstation Weddings</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MENU GALLERY -->
+    <section id="menu-gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.16em] text-gold">Sample Menu Showcase</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-4xl text-maroon mt-1" data-i18n="menuHeading">Signature Mysuru Dishes</h2>
+          <p class="text-sm sm:text-base text-muted mt-1.5 max-w-xl" data-i18n="menuSub">
+            Tap “+ Add to Quote” on dishes you want highlighted inside your WhatsApp enquiry.
+          </p>
+        </div>
+        <div id="selected-dishes-pill" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-goldLight text-maroon border border-gold/40 self-start md:self-auto">
+          0 dishes added to quote
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap gap-2 mb-7" id="menu-filters"></div>
+
+      <!-- Dish Cards Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="menu-grid"></div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4"><div class="gold-divider"></div></div>
+
+    <!-- INTERACTIVE PER-PLATE QUOTE CALCULATOR -->
+    <section id="quote-calculator" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-[0.16em] text-gold">Interactive Estimator</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-maroon mt-1" data-i18n="calcHeading">Instant Per-Plate Quote Calculator</h2>
+        <p class="text-sm sm:text-base text-muted mt-1.5 max-w-2xl" data-i18n="calcSub">
+          Choose your event type, menu tier, guest count, and optional setups to preview a realistic sample estimate range in seconds.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Left Controls Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Step 1: Event Type -->
+          <div class="bg-white rounded-2xl border border-gold/25 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif font-bold text-lg text-maroon">1. Select Event Type</h3>
+              <span class="text-[11px] font-semibold text-muted uppercase">Step 1</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="event-type-grid"></div>
+          </div>
+
+          <!-- Step 2: Menu Tier -->
+          <div class="bg-white rounded-2xl border border-gold/25 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif font-bold text-lg text-maroon">2. Choose Menu Tier</h3>
+              <span class="text-[11px] font-semibold text-gold uppercase">Sample Rates</span>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3" id="tier-grid"></div>
+          </div>
+
+          <!-- Step 3: Guest Count Slider -->
+          <div class="bg-white rounded-2xl border border-gold/25 p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-serif font-bold text-lg text-maroon">3. Estimated Guest Count</h3>
+                <p class="text-xs text-muted mt-0.5">Sample volume discount: 5% off at 500+ guests · 8% off at 1,000+</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input
+                  id="guest-number"
+                  type="number"
+                  min="50"
+                  max="1500"
+                  step="10"
+                  value="350"
+                  oninput="syncGuests(this.value)"
+                  class="w-24 px-3 py-1.5 rounded-xl border border-gold/45 bg-ivory text-center font-bold text-maroon focus:outline-none focus:ring-2 focus:ring-gold"
+                />
+                <span class="text-xs font-semibold text-muted">guests</span>
+              </div>
+            </div>
+            <input
+              id="guest-slider"
+              type="range"
+              min="50"
+              max="1500"
+              step="10"
+              value="350"
+              oninput="syncGuests(this.value)"
+              class="heritage-slider w-full"
+            />
+            <div class="flex justify-between text-[11px] text-muted mt-2 font-medium">
+              <span>50</span>
+              <span>300</span>
+              <span>500 (-5%)</span>
+              <span>1,000 (-8%)</span>
+              <span>1,500</span>
+            </div>
+            <div id="volume-discount-badge" class="hidden mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldLight text-emeraldLeaf text-xs font-semibold"></div>
+          </div>
+
+          <!-- Step 4: Optional Add-ons & GST -->
+          <div class="bg-white rounded-2xl border border-gold/25 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif font-bold text-lg text-maroon">4. Optional Setups &amp; Add-ons</h3>
+              <span class="text-[11px] font-semibold text-muted uppercase">Sample Costs</span>
+            </div>
+            <div class="space-y-2.5" id="addons-list"></div>
+
+            <div class="mt-4 pt-4 border-t border-gold/20 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-semibold text-charcoal">Include Sample 5% GST Estimate</div>
+                <div class="text-[11px] text-muted">Confirm applicable GST rate with Shree Caterers before billing.</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="gst-toggle" onchange="updateQuote()" class="sr-only peer" />
+                <div class="w-11 h-6 bg-ivoryDark border border-gold/40 rounded-full peer peer-checked:bg-emeraldLeaf transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Summary Card -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="bg-maroon text-ivory rounded-3xl p-6 shadow-xl border border-gold/40">
+            <div class="flex items-center justify-between border-b border-ivory/15 pb-4 mb-4">
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.16em] text-goldLight font-semibold">Sample Quote Summary</div>
+                <div class="font-serif font-bold text-xl mt-0.5" id="sum-event">Wedding (1-Day)</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-gold/25 border border-gold/50 text-goldLight text-[11px] font-semibold">INR (₹)</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between gap-2">
+                <span class="text-ivory/75">Menu Tier</span>
+                <span class="font-semibold text-right" id="sum-tier">Classic Wedding Oota</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-ivory/75">Guest Count</span>
+                <span class="font-semibold" id="sum-guests">350 guests</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-ivory/75">Base Meal Estimate</span>
+                <span class="font-semibold" id="sum-base">₹91,000</span>
+              </div>
+              <div class="flex justify-between gap-2" id="sum-addons-row">
+                <span class="text-ivory/75">Selected Add-ons</span>
+                <span class="font-semibold" id="sum-addons">₹0</span>
+              </div>
+              <div class="flex justify-between gap-2 text-emerald-200 hidden" id="sum-discount-row">
+                <span id="sum-discount-label">Volume Discount</span>
+                <span class="font-semibold" id="sum-discount">-₹0</span>
+              </div>
+              <div class="flex justify-between gap-2 hidden" id="sum-gst-row">
+                <span class="text-ivory/75">Sample GST (5%)</span>
+                <span class="font-semibold" id="sum-gst">₹0</span>
+              </div>
+            </div>
+
+            <!-- Selected dishes tags -->
+            <div class="mt-4 pt-3 border-t border-ivory/15">
+              <div class="text-[11px] uppercase tracking-wider text-goldLight/90 font-semibold mb-1.5">Highlighted Dishes</div>
+              <div id="sum-dishes" class="text-xs text-ivory/80 leading-relaxed">None selected yet — add dishes from the menu gallery above if you like.</div>
+            </div>
+
+            <!-- Highlighted Totals -->
+            <div class="mt-5 p-4 rounded-2xl bg-maroonDark/85 border border-gold/40">
+              <div class="flex justify-between items-baseline text-xs text-goldLight mb-1">
+                <span>Rough Per-Plate Range</span>
+                <span class="font-bold text-sm" id="sum-per-plate">₹245 – ₹275</span>
+              </div>
+              <div class="text-[11px] text-ivory/70 uppercase tracking-wider mt-2">Estimated Total Range</div>
+              <div class="font-serif font-bold text-2xl sm:text-3xl text-goldLight mt-0.5" id="sum-total-range">₹85,750 – ₹96,250</div>
+              <div class="text-[11px] text-ivory/65 mt-1">±₹15/plate buffer shown for realistic sample estimates. Final rates confirmed after menu discussion.</div>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-5 space-y-2.5">
+              <button
+                onclick="openWhatsAppModal()"
+                class="w-full py-3.5 px-4 rounded-xl bg-emeraldLeaf hover:bg-[#1D4B32] text-ivory font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.89-9.87 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                <span data-i18n="btnWhatsApp">Preview WhatsApp Enquiry</span>
+              </button>
+              <button
+                onclick="printQuote()"
+                class="w-full py-3 px-4 rounded-xl bg-ivory/10 hover:bg-ivory/20 text-ivory border border-ivory/25 font-semibold text-sm flex items-center justify-center gap-2 transition"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 4v3H4a2 2 0 00-2 2v3a2 2 0 002 2h1v2a2 2 0 002 2h6a2 2 0 002-2v-2h1a2 2 0 002-2V9a2 2 0 00-2-2h-1V4a2 2 0 00-2-2H7a2 2 0 00-2 2zm8 0H7v3h6V4zm0 8H7v4h6v-4z" clip-rule="evenodd"/></svg>
+                <span data-i18n="btnPrint">Print / Save PDF Quote</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INQUIRY & CONTACT FOOTER -->
+    <footer class="bg-ivoryDark border-t border-gold/30 py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-5">
+          <div class="font-serif font-bold text-2xl text-maroon">Shree Caterers — Mysuru</div>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            Pure vegetarian traditional &amp; buffet catering for weddings, housewarmings, religious functions, and family celebrations across Mysuru and outstation venues.
+          </p>
+          <p class="text-xs text-muted/90 mt-3 p-3 rounded-xl bg-ivory border border-gold/25">
+            <strong>Launch Confirmation Note:</strong> Exact Kuvempunagar / Sharadadevi Nagar display address, founding year, and operating hours will be confirmed directly with the owner before publishing the live site.
+          </p>
+        </div>
+        <div class="md:col-span-4 space-y-2 text-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-gold mb-2">Public Contact Details</div>
+          <a href="tel:+919845191017" class="block font-semibold text-charcoal hover:text-maroon">+91 98451 91017</a>
+          <a href="tel:+919448273067" class="block font-semibold text-charcoal hover:text-maroon">+91 94482 73067</a>
+          <a href="mailto:shreecaterersmysore@gmail.com" class="block text-muted hover:text-maroon break-all">shreecaterersmysore@gmail.com</a>
+        </div>
+        <div class="md:col-span-3 md:text-right space-y-2 text-xs text-muted">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ivory border border-gold/30 text-maroon font-semibold">
+            Demo website prepared by Samarth
+          </div>
+          <p>Independent Software Developer · Custom Catering Sites &amp; Booking Tools</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: OWNER DATE & ADVANCE TRACKER (DEMO)               -->
+  <!-- ========================================================= -->
+  <main id="view-owner" class="no-print hidden fade-in">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <!-- Private Preview Banner -->
+      <div class="rounded-2xl bg-maroonDark text-ivory p-4 sm:p-5 border border-gold/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest font-bold text-goldLight">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+            Private Admin Preview
+          </div>
+          <p class="text-sm text-ivory/90 mt-1">
+            Customers do not see this screen. All entries below are fictional sample bookings stored locally in your browser only.
+          </p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button
+            onclick="openBookingModal()"
+            class="px-4 py-2 rounded-xl bg-gold hover:bg-[#B26E1B] text-ivory text-xs sm:text-sm font-semibold transition shadow-sm"
+          >
+            + Add Sample Booking
+          </button>
+          <button
+            onclick="resetSampleBookings()"
+            class="px-3.5 py-2 rounded-xl bg-ivory/10 hover:bg-ivory/20 text-ivory border border-ivory/25 text-xs sm:text-sm font-semibold transition"
+          >
+            Reset Sample Data
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Dynamic KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        <div class="bg-white rounded-2xl border border-gold/25 p-4 sm:p-5 shadow-sm">
+          <div class="text-xs font-semibold text-muted uppercase tracking-wider">Upcoming Bookings</div>
+          <div class="font-serif font-bold text-2xl sm:text-3xl text-maroon mt-1" id="kpi-count">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gold/25 p-4 sm:p-5 shadow-sm">
+          <div class="text-xs font-semibold text-muted uppercase tracking-wider">Total Agreed Value</div>
+          <div class="font-serif font-bold text-xl sm:text-2xl text-charcoal mt-1" id="kpi-total">₹0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gold/25 p-4 sm:p-5 shadow-sm">
+          <div class="text-xs font-semibold text-muted uppercase tracking-wider">Advances Collected</div>
+          <div class="font-serif font-bold text-xl sm:text-2xl text-emeraldLeaf mt-1" id="kpi-paid">₹0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gold/25 p-4 sm:p-5 shadow-sm">
+          <div class="text-xs font-semibold text-muted uppercase tracking-wider">Balance Pending</div>
+          <div class="font-serif font-bold text-xl sm:text-2xl text-gold mt-1" id="kpi-balance">₹0</div>
+        </div>
+      </div>
+
+      <!-- Calendar + Selected Day Detail Panel -->
+      <div class="grid lg:grid-cols-12 gap-6 mb-8">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-gold/25 p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="font-serif font-bold text-xl text-maroon">Wedding Muhurtha Calendar</h2>
+            <div class="flex items-center gap-1.5 bg-ivoryDark p-1 rounded-full border border-gold/25">
+              <button id="cal-jan" onclick="setCalendarMonth(0)" class="px-3 py-1 rounded-full text-xs font-semibold bg-maroon text-ivory">Jan 2027</button>
+              <button id="cal-feb" onclick="setCalendarMonth(1)" class="px-3 py-1 rounded-full text-xs font-semibold text-charcoal hover:text-maroon">Feb 2027</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-muted uppercase mb-2">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-2" id="calendar-grid"></div>
+
+          <div class="flex flex-wrap gap-4 mt-4 pt-3 border-t border-gold/15 text-xs text-muted">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-maroon"></span>Booked / Confirmed</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-gold"></span>Advance Pending</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-ivory border border-gold/40"></span>Open Date</span>
+          </div>
+        </div>
+
+        <!-- Day Details Side Panel -->
+        <div class="lg:col-span-4 bg-ivoryDark/80 rounded-2xl border border-gold/30 p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-gold">Selected Date</div>
+            <h3 class="font-serif font-bold text-xl text-maroon mt-1" id="cal-detail-title">Tap a date</h3>
+            <div id="cal-detail-body" class="mt-3 text-sm text-muted leading-relaxed">
+              Click any highlighted wedding date on the calendar to view event details, advance paid, and pending balance—or click an open date to add a sample booking.
+            </div>
+          </div>
+          <button
+            id="cal-add-btn"
+            onclick="openBookingModal(selectedCalDate)"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroonDark text-ivory text-sm font-semibold transition"
+          >
+            + Add Booking for This Date
+          </button>
+        </div>
+      </div>
+
+      <!-- Advance Ledger Table -->
+      <div class="bg-white rounded-2xl border border-gold/25 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-gold/20 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif font-bold text-xl text-maroon">Advance Ledger (Sample Bookings)</h2>
+            <p class="text-xs text-muted mt-0.5">Quickly record advances or clear sample entries to see KPIs update live.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm min-w-[760px]">
+            <thead class="bg-ivoryDark text-xs uppercase tracking-wider text-muted border-b border-gold/20">
+              <tr>
+                <th class="py-3 px-4 font-semibold">Date &amp; Slot</th>
+                <th class="py-3 px-4 font-semibold">Client &amp; Venue</th>
+                <th class="py-3 px-4 font-semibold">Event / Guests</th>
+                <th class="py-3 px-4 font-semibold text-right">Agreed Total</th>
+                <th class="py-3 px-4 font-semibold text-right">Advance Paid</th>
+                <th class="py-3 px-4 font-semibold text-right">Balance Due</th>
+                <th class="py-3 px-4 font-semibold">Status</th>
+                <th class="py-3 px-4 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody" class="divide-y divide-gold/15"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- How This Works Strip -->
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="bg-ivoryDark/70 border border-gold/25 rounded-xl p-3.5">
+          <div class="font-bold text-maroon">Zero Commission</div>
+          <div class="text-muted mt-0.5">No marketplace fees per plate or booking.</div>
+        </div>
+        <div class="bg-ivoryDark/70 border border-gold/25 rounded-xl p-3.5">
+          <div class="font-bold text-maroon">Owner-Controlled Domain</div>
+          <div class="text-muted mt-0.5">Runs on your own branded link (e.g. .in).</div>
+        </div>
+        <div class="bg-ivoryDark/70 border border-gold/25 rounded-xl p-3.5">
+          <div class="font-bold text-maroon">WhatsApp Alerts Later</div>
+          <div class="text-muted mt-0.5">Optional payment reminders when you're ready.</div>
+        </div>
+        <div class="bg-ivoryDark/70 border border-gold/25 rounded-xl p-3.5">
+          <div class="font-bold text-maroon">Smooth on Mobile</div>
+          <div class="text-muted mt-0.5">Check booked dates &amp; advances between events.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- PRINT-ONLY BRANDED QUOTATION SHEET                        -->
+  <!-- ========================================================= -->
+  <div id="print-quote-sheet" class="print-only max-w-3xl mx-auto p-6 bg-white rounded-xl">
+    <div class="flex justify-between items-start border-b-2 border-maroon pb-4 mb-5">
+      <div>
+        <h1 class="font-serif text-3xl font-bold text-maroon">Shree Caterers — Mysuru</h1>
+        <p class="text-sm text-muted">Pure Vegetarian Traditional &amp; Buffet Catering</p>
+        <p class="text-xs text-muted mt-1">Ph: +91 98451 91017 / +91 94482 73067 · shreecaterersmysore@gmail.com</p>
+      </div>
+      <div class="text-right">
+        <div class="text-xs uppercase tracking-widest font-bold text-gold">Sample Quotation</div>
+        <div class="text-xs text-muted mt-1" id="print-date"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 text-sm mb-6 bg-ivory p-4 rounded-lg border border-gold/30">
+      <div><strong>Event Type:</strong> <span id="print-event"></span></div>
+      <div><strong>Guest Count:</strong> <span id="print-guests"></span></div>
+      <div><strong>Menu Tier:</strong> <span id="print-tier"></span></div>
+      <div><strong>Rough Per-Plate:</strong> <span id="print-per-plate"></span></div>
+    </div>
+
+    <table class="w-full text-sm border-collapse mb-6">
+      <thead>
+        <tr class="border-b border-gold/50 text-left">
+          <th class="py-2">Description</th>
+          <th class="py-2 text-right">Sample Amount (₹)</th>
+        </tr>
+      </thead>
+      <tbody id="print-items"></tbody>
+    </table>
+
+    <div class="p-4 rounded-lg bg-ivoryDark border border-gold/50 flex justify-between items-center">
+      <div>
+        <div class="text-xs uppercase tracking-wider font-bold text-maroon">Estimated Total Range</div>
+        <div class="text-xs text-muted">Includes ±₹15/plate planning buffer</div>
+      </div>
+      <div class="font-serif text-2xl font-bold text-maroon" id="print-total-range"></div>
+    </div>
+
+    <div class="mt-4 text-xs text-charcoal">
+      <strong>Highlighted Menu Preferences:</strong> <span id="print-dishes"></span>
+    </div>
+
+    <div class="mt-8 pt-3 border-t border-gold/30 text-[11px] text-muted text-center">
+      Sample Estimate — Final rates confirmed after menu discussion. · Demo quotation generated via Samarth's catering website preview.
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: WHATSAPP ENQUIRY PREVIEW                         -->
+  <!-- ========================================================= -->
+  <div id="modal-whatsapp" class="no-print hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory rounded-3xl max-w-lg w-full border border-gold/40 shadow-2xl overflow-hidden fade-in">
+      <div class="bg-emeraldLeaf text-ivory px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg">WhatsApp Enquiry Preview</h3>
+          <p class="text-[11px] text-ivory/80">Formatted message ready for Mr. Sridharmurthy (+91 98451 91017)</p>
+        </div>
+        <button onclick="closeWhatsAppModal()" class="w-8 h-8 rounded-full bg-ivory/15 hover:bg-ivory/25 flex items-center justify-center text-lg leading-none" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="p-5">
+        <pre id="wa-preview-text" class="whitespace-pre-wrap font-sans text-xs sm:text-sm bg-white border border-gold/25 rounded-2xl p-4 text-charcoal leading-relaxed max-h-72 overflow-y-auto"></pre>
+        <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <button
+            onclick="copyWhatsAppMessage()"
+            id="copy-wa-btn"
+            class="flex-1 py-3 px-4 rounded-xl bg-maroon hover:bg-maroonDark text-ivory font-semibold text-sm transition"
+          >
+            Copy Message
+          </button>
+          <a
+            id="wa-open-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-3 px-4 rounded-xl bg-emeraldLeaf hover:bg-[#1D4B32] text-ivory font-semibold text-sm text-center transition"
+          >
+            Open in WhatsApp (+91 98451 91017)
+          </a>
+        </div>
+        <p class="text-[11px] text-muted mt-3 text-center">
+          Preview only — tapping “Open in WhatsApp” launches your WhatsApp app with this draft pre-filled. Nothing is sent automatically.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ADD SAMPLE BOOKING                               -->
+  <!-- ========================================================= -->
+  <div id="modal-booking" class="no-print hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory rounded-3xl max-w-md w-full border border-gold/40 shadow-2xl overflow-hidden fade-in">
+      <div class="bg-maroon text-ivory px-5 py-4 flex items-center justify-between">
+        <h3 class="font-serif font-bold text-lg">Add Sample Booking</h3>
+        <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-ivory/15 hover:bg-ivory/25 flex items-center justify-center text-lg leading-none" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="booking-form" onsubmit="saveNewBooking(event)" class="p-5 space-y-3.5 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Booking Date</label>
+            <input type="date" id="bf-date" required class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Slot</label>
+            <select id="bf-slot" class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+              <option>Breakfast</option>
+              <option selected>Lunch</option>
+              <option>Dinner</option>
+              <option>2-Day</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-muted mb-1">Client Name &amp; Hall (Sample)</label>
+          <input type="text" id="bf-client" required placeholder="e.g. Sample Client E — Saraswathipuram Hall" class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Event Type</label>
+            <select id="bf-event" class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+              <option>Wedding 1-Day</option>
+              <option>Wedding 2-Day</option>
+              <option>Housewarming</option>
+              <option>Naming / Birthday</option>
+              <option>Corporate / Pooja</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Guests</label>
+            <input type="number" id="bf-guests" min="25" max="2000" value="300" required class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Agreed Total (₹)</label>
+            <input type="number" id="bf-total" min="1000" step="500" value="85000" required class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Advance Paid (₹)</label>
+            <input type="number" id="bf-paid" min="0" step="500" value="25000" required class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
+          </div>
+        </div>
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeBookingModal()" class="flex-1 py-2.5 rounded-xl bg-ivoryDark text-charcoal font-semibold border border-gold/25">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-maroon hover:bg-maroonDark text-ivory font-semibold">Save Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="no-print hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-charcoal text-ivory text-xs sm:text-sm font-semibold shadow-lg"></div>
+
+  <!-- ========================================================= -->
+  <!-- INLINE APPLICATION SCRIPT                                 -->
+  <!-- ========================================================= -->
+  <script>
+    /* ---------- UTILITIES ---------- */
+    const formatINR = (num) => {
+      const n = Math.round(Number(num) || 0);
+      return '₹' + n.toLocaleString('en-IN');
+    };
+
+    const showToast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    };
+
+    /* ---------- BILINGUAL DICTIONARY (EN | ಕನ್ನಡ) ---------- */
+    const I18N = {
+      en: {
+        brandName: 'Shree Caterers',
+        brandCity: 'Mysuru · Pure Veg Heritage',
+        navCustomer: 'Customer Website',
+        navOwner: 'Owner Tracker (Demo)',
+        heroBadge: 'Pure Veg Heritage Catering · Mysuru',
+        heroTitle: 'Authentic Mysuru Banana-Leaf Feasts for Weddings & Sacred Occasions',
+        heroSubtitle: 'Traditional South Indian vegetarian spreads, warm hospitality, and reliable service for intimate housewarmings up to 1,000+ guest wedding celebrations—with both traditional bale ele oota and modern buffet setups.',
+        ctaQuote: 'Build Instant Per-Plate Quote',
+        ctaOwner: 'Preview Owner Date Tracker',
+        stat1: 'Guest Event Capacity',
+        stat2: 'Justdial Rated',
+        stat3: 'Banana-Leaf & Buffet Setups',
+        stat4: 'City & Outstation Weddings',
+        menuHeading: 'Signature Mysuru Dishes',
+        menuSub: 'Tap “+ Add to Quote” on dishes you want highlighted inside your WhatsApp enquiry.',
+        calcHeading: 'Instant Per-Plate Quote Calculator',
+        calcSub: 'Choose your event type, menu tier, guest count, and optional setups to preview a realistic sample estimate range in seconds.',
+        btnWhatsApp: 'Preview WhatsApp Enquiry',
+        btnPrint: 'Print / Save PDF Quote',
+      },
+      kn: {
+        brandName: 'ಶ್ರೀ ಕೇಟರರ್ಸ್',
+        brandCity: 'ಮೈಸೂರು · ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಪರಂಪರೆ',
+        navCustomer: 'ಗ್ರಾಹಕರ ವೆಬ್‌ಸೈಟ್',
+        navOwner: 'ಮಾಲೀಕರ ಟ್ರ್ಯಾಕರ್ (ಡೆಮೊ)',
+        heroBadge: 'ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಕೇಟರಂಗ್ · ಮೈಸೂರು',
+        heroTitle: 'ಮದುವೆ ಮತ್ತು ಶುಭ ಸಮಾರಂಭಗಳಿಗೆ ಸಾಂಪ್ರದಾಯಿಕ ಮೈಸೂರು ಬಾಳೆಎಲೆ ಊಟ',
+        heroSubtitle: 'ಗೃಹಪ್ರವೇಶದಿಂದ 1,000+ ಅತಿಥಿಗಳ ಮದುವೆ ಸಮಾರಂಭಗಳವರೆಗೆ ಶುದ್ಧ ಸಸ್ಯಾಹಾರಿ ಸಾಂಪ್ರದಾಯಿಕ ಬಾಳೆಎಲೆ ಊಟ ಹಾಗೂ ಆಧುನಿಕ ಬಫೆ ಸೇವೆ.',
+        ctaQuote: 'ತಕ್ಷಣದ ಪ್ರತಿ-ಪ್ಲೇಟ್ ದರ ತಿಳಿಯಿರಿ',
+        ctaOwner: 'ಮಾಲೀಕರ ದಿನಾಂಕ ಟ್ರ್ಯಾಕರ್ ನೋಡಿ',
+        stat1: 'ಅತಿಥಿಗಳ ಸೇವಾ ಸಾಮರ್ಥ್ಯ',
+        stat2: 'ಜಸ್ಟ್‌ಡಯಲ್ ರೇಟಿಂಗ್',
+        stat3: 'ಬಾಳೆಎಲೆ ಮತ್ತು ಬಫೆ ವ್ಯವಸ್ಥೆ',
+        stat4: 'ಮೈಸೂರು ಮತ್ತು ಹೊರವಲಯ ಮದುವೆಗಳು',
+        menuHeading: 'ವಿಶೇಷ ಮೈಸೂರು ಅಡುಗೆಗಳು',
+        menuSub: 'ನಿಮ್ಮ ವಾಟ್ಸಾಪ್ ವಿಚಾರಣೆಯಲ್ಲಿ ಸೇರಿಸಲು ಬಯಸುವ ಅಡುಗೆಗಳ ಮೇಲೆ “+ Add to Quote” ಒತ್ತಿರಿ.',
+        calcHeading: 'ತಕ್ಷಣದ ಪ್ರತಿ-ಪ್ಲೇಟ್ ದರ ಲೆಕ್ಕಾಚಾರ',
+        calcSub: 'ಸಮಾರಂಭದ ವಿಧ, ಮೆನು ಪ್ಯಾಕೇಜ್ ಮತ್ತು ಅತಿಥಿಗಳ ಸಂಖ್ಯೆ ಆಯ್ಕೆ ಮಾಡಿ ಅಂದಾಜು ದರವನ್ನು ತಕ್ಷಣ ನೋಡಿ.',
+        btnWhatsApp: 'ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ಪೂರ್ವವೀಕ್ಷಣೆ',
+        btnPrint: 'PDF / ಪ್ರಿಂಟ್ ಕೊಟೇಶನ್',
+      },
+    };
+
+    let currentLang = 'en';
+    function setLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('lang-en').className =
+        lang === 'en'
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emeraldLeaf text-ivory transition'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-bold text-charcoal hover:text-emeraldLeaf transition';
+      document.getElementById('lang-kn').className =
+        lang === 'kn'
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emeraldLeaf text-ivory transition'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-bold text-charcoal hover:text-emeraldLeaf transition';
+      renderTiers();
+      showToast(lang === 'kn' ? 'ಕನ್ನಡ ಶೀರ್ಷಿಕೆಗಳನ್ನು ಅನ್ವಯಿಸಲಾಗಿದೆ' : 'Switched to English labels');
+    }
+
+    /* ---------- VIEW SWITCHING ---------- */
+    function switchView(view) {
+      const cust = document.getElementById('view-customer');
+      const owner = document.getElementById('view-owner');
+      const navC = document.getElementById('nav-customer');
+      const navO = document.getElementById('nav-owner');
+
+      if (view === 'owner') {
+        cust.classList.add('hidden');
+        owner.classList.remove('hidden');
+        navO.className = 'flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-maroon text-ivory shadow-sm';
+        navC.className = 'flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-charcoal hover:text-maroon';
+        renderOwnerDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        owner.classList.add('hidden');
+        cust.classList.remove('hidden');
+        navC.className = 'flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-maroon text-ivory shadow-sm';
+        navO.className = 'flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-charcoal hover:text-maroon';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* ---------- MENU GALLERY DATA & STATE ---------- */
+    const CATEGORIES = ['All', 'Banana-Leaf Oota', 'Sweets & Payasa', 'Tiffin / Breakfast', 'Live Counters'];
+    const DISHES = [
+      { id: 1, name: 'Mysore Thilisaru', kn: 'ಮೈಸೂರು ತಿಳಿಸಾರು', cat: 'Banana-Leaf Oota', desc: 'Aromatic tomato-lentil rasam tempered with ghee, curry leaves, and roasted Mysore spices.' },
+      { id: 2, name: 'Puliyogare Gojju', kn: 'ಪುಳಿಯೋಗರೆ ಗೊಜ್ಜು', cat: 'Banana-Leaf Oota', desc: 'Traditional temple-style tamarind rice with roasted peanuts, sesame, and jaggery balance.' },
+      { id: 3, name: 'Lemon Rasam', kn: 'ನಿಂಬೆಹಣ್ಣು ರಸಂ', cat: 'Banana-Leaf Oota', desc: 'Light, citrusy pepper-cumin rasam served piping hot with steamed rice and ghee.' },
+      { id: 4, name: 'Sorekayi Halva', kn: 'ಸೋರೆಕಾಯಿ ಹಲ್ವಾ', cat: 'Sweets & Payasa', desc: 'Slow-cooked bottle gourd sweet enriched with milk, cardamom, cashews, and pure ghee.' },
+      { id: 5, name: 'Onion Chutney', kn: 'ಈರುಳ್ಳಿ ಚಟ್ನಿ', cat: 'Tiffin / Breakfast', desc: 'Tangy red-chilli and caramelised onion chutney paired with idli, dosa, and pongal.' },
+      { id: 6, name: 'Bisibele Bath', kn: 'ಬಿಸಿಬೇಳೆ ಬಾತ್', cat: 'Banana-Leaf Oota', desc: 'Signature Karnataka rice-lentil medley served with crisp boondi and fresh ghee.' },
+      { id: 7, name: 'Holige / Obbattu', kn: 'ಹೋಳಿಗೆ / ಒಬ್ಬಟ್ಟು', cat: 'Sweets & Payasa', desc: 'Soft hand-rolled sweet flatbread stuffed with chana dal & jaggery, served with warm ghee.' },
+      { id: 8, name: 'Uddina Vade', kn: 'ಉದ್ದಿನ ವಡೆ', cat: 'Tiffin / Breakfast', desc: 'Golden, crisp urad dal fritters with black pepper, curry leaves, and soft centre.' },
+      { id: 9, name: 'Veg Dum Biryani', kn: 'ವೆಜ್ ದಮ್ ಬಿರಿಯಾನಿ', cat: 'Banana-Leaf Oota', desc: 'Fragrant basmati rice layered with spiced vegetables, mint, saffron, and served with raita.' },
+      { id: 10, name: 'Mysore Masala Dosa Live Counter', kn: 'ಮೈಸೂರು ಮಸಾಲ ದೋಸೆ', cat: 'Live Counters', desc: 'Live tawa counter serving crisp red-chutney masala dosas hot off the griddle.' },
+      { id: 11, name: 'Badam Milk & Filter Coffee', kn: 'ಬಾದಾಮ್ ಹಾಲು & ಫಿಲ್ಟರ್ ಕಾಫಿ', cat: 'Live Counters', desc: 'Classic brass-davara South Indian filter coffee paired with chilled saffron almond milk.' },
+      { id: 12, name: 'Rava Idli & Kesari Bath', kn: 'ರವಾ ಇಡ್ಲಿ & ಕೇಸರಿ ಬಾತ್', cat: 'Tiffin / Breakfast', desc: 'Fluffy cashew rava idli plated with pineapple-saffron kesari bath for morning muhurthas.' },
+    ];
+
+    let activeCategory = 'All';
+    const selectedDishIds = new Set();
+
+    function renderMenuFilters() {
+      const container = document.getElementById('menu-filters');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        return `<button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition ${
+          active
+            ? 'bg-maroon text-ivory border-maroon shadow-sm'
+            : 'bg-white text-charcoal border-gold/30 hover:border-maroon/50'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderMenuFilters();
+      renderMenuGrid();
+    }
+
+    function toggleDish(id) {
+      if (selectedDishIds.has(id)) {
+        selectedDishIds.delete(id);
+      } else {
+        selectedDishIds.add(id);
+      }
+      renderMenuGrid();
+      updateSelectedDishesPill();
+      updateQuote();
+    }
+
+    function updateSelectedDishesPill() {
+      const count = selectedDishIds.size;
+      document.getElementById('selected-dishes-pill').textContent = `${count} ${count === 1 ? 'dish' : 'dishes'} added to quote`;
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menu-grid');
+      const items = activeCategory === 'All' ? DISHES : DISHES.filter((d) => d.cat === activeCategory);
+      grid.innerHTML = items.map((d) => {
+        const added = selectedDishIds.has(d.id);
+        return `
+          <div class="bg-white rounded-2xl border ${added ? 'border-emeraldLeaf ring-1 ring-emeraldLeaf/30' : 'border-gold/25'} p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emeraldLeaf bg-emeraldLight px-2.5 py-0.5 rounded-full">
+                  <span class="w-2 h-2 border border-emeraldLeaf rounded-[2px] flex items-center justify-center"><span class="w-1 h-1 rounded-full bg-emeraldLeaf"></span></span>
+                  Pure Veg
+                </span>
+                <span class="text-[11px] font-medium text-muted">${d.cat}</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-maroon leading-snug">${d.name}</h3>
+              <div class="text-xs text-gold font-medium mt-0.5">${d.kn}</div>
+              <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">${d.desc}</p>
+            </div>
+            <button
+              onclick="toggleDish(${d.id})"
+              class="mt-4 w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition border ${
+                added
+                  ? 'bg-emeraldLeaf text-ivory border-emeraldLeaf hover:bg-[#1D4B32]'
+                  : 'bg-ivory text-maroon border-gold/40 hover:bg-goldLight/60'
+              }"
+            >
+              ${added ? '✓ Added to Quote' : '+ Add to Quote'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------- QUOTE CALCULATOR DATA & LOGIC ---------- */
+    const EVENT_TYPES = ['Wedding (1-Day)', 'Wedding (2-Day)', 'Housewarming', 'Naming / Birthday', 'Corporate / Pooja'];
+    const TIERS = [
+      { id: 'basic', name: 'Basic Leaf Meal', kn: 'ಸರಳ ಬಾಳೆಎಲೆ ಊಟ', rate: 180, desc: 'Ideal for simple poojas, housewarmings & morning gatherings.' },
+      { id: 'classic', name: 'Classic Wedding Oota', kn: 'ಶ್ರೇಷ್ಠ ಮದುವೆ ಊಟ', rate: 260, desc: 'Full traditional spread with sweet, palya, bath, rasam & payasa.' },
+      { id: 'royal', name: 'Grand Royal Banana-Leaf', kn: 'ರಾಜ ವೈಭವ ಬಾಳೆಎಲೆ ಊಟ', rate: 380, desc: 'Multi-sweet grand feast, special starters, biriyani & premium sides.' },
+    ];
+    const ADDONS = [
+      { id: 'dosa', label: 'Live Dosa / Chaat Counter', type: 'perPlate', cost: 45 },
+      { id: 'coffee', label: 'Welcome Juice & Filter Coffee', type: 'perPlate', cost: 25 },
+      { id: 'staff', label: 'Extra Serving Staff', type: 'flat', cost: 5000 },
+      { id: 'buffet', label: 'Buffet & Vessel Setup', type: 'flat', cost: 6500 },
+      { id: 'transport', label: 'Outstation Transport', type: 'flat', cost: 4500 },
+    ];
+
+    let selectedEvent = EVENT_TYPES[0];
+    let selectedTierId = 'classic';
+    let guestCount = 350;
+    const selectedAddonIds = new Set();
+
+    function renderEventTypes() {
+      const grid = document.getElementById('event-type-grid');
+      grid.innerHTML = EVENT_TYPES.map((ev) => {
+        const active = ev === selectedEvent;
+        return `<button onclick="selectEvent('${ev}')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition text-center ${
+          active
+            ? 'bg-maroon text-ivory border-maroon shadow-sm'
+            : 'bg-ivory text-charcoal border-gold/25 hover:border-maroon/40'
+        }">${ev}</button>`;
+      }).join('');
+    }
+
+    function selectEvent(ev) {
+      selectedEvent = ev;
+      renderEventTypes();
+      updateQuote();
+    }
+
+    function renderTiers() {
+      const grid = document.getElementById('tier-grid');
+      grid.innerHTML = TIERS.map((t) => {
+        const active = t.id === selectedTierId;
+        const label = currentLang === 'kn' ? t.kn : t.name;
+        return `
+          <button onclick="selectTier('${t.id}')" class="text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between ${
+            active
+              ? 'border-maroon bg-goldLight/35 shadow-sm'
+              : 'border-gold/20 bg-ivory hover:border-gold/60'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldLight text-maroon">Sample</span>
+                ${active ? '<span class="text-xs font-bold text-maroon">✓</span>' : ''}
+              </div>
+              <div class="font-serif font-bold text-base text-maroon leading-snug">${label}</div>
+              <div class="font-bold text-lg text-charcoal mt-1">${formatINR(t.rate)}<span class="text-xs font-medium text-muted">/plate</span></div>
+              <p class="text-[11px] text-muted mt-1.5 leading-snug">${t.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTier(id) {
+      selectedTierId = id;
+      renderTiers();
+      updateQuote();
+    }
+
+    function syncGuests(val) {
+      const clamped = Math.max(50, Math.min(1500, Number(val) || 50));
+      guestCount = clamped;
+      document.getElementById('guest-slider').value = clamped;
+      document.getElementById('guest-number').value = clamped;
+      updateQuote();
+    }
+
+    function renderAddons() {
+      const list = document.getElementById('addons-list');
+      list.innerHTML = ADDONS.map((a) => {
+        const checked = selectedAddonIds.has(a.id);
+        const priceLabel = a.type === 'perPlate' ? `+${formatINR(a.cost)}/plate` : `+${formatINR(a.cost)} flat`;
+        return `
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl border ${checked ? 'border-emeraldLeaf bg-emeraldLight/50' : 'border-gold/20 bg-ivory'} cursor-pointer transition">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAddon('${a.id}')" class="w-4 h-4 accent-emeraldLeaf rounded" />
+              <span class="text-xs sm:text-sm font-semibold text-charcoal">${a.label}</span>
+            </div>
+            <span class="text-xs font-bold text-maroon shrink-0">${priceLabel}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleAddon(id) {
+      if (selectedAddonIds.has(id)) selectedAddonIds.delete(id);
+      else selectedAddonIds.add(id);
+      renderAddons();
+      updateQuote();
+    }
+
+    function computeQuote() {
+      const tier = TIERS.find((t) => t.id === selectedTierId);
+      const base = tier.rate * guestCount;
+
+      let addonsTotal = 0;
+      const addonDetails = [];
+      ADDONS.forEach((a) => {
+        if (selectedAddonIds.has(a.id)) {
+          const amt = a.type === 'perPlate' ? a.cost * guestCount : a.cost;
+          addonsTotal += amt;
+          addonDetails.push({ label: a.label, amount: amt });
+        }
+      });
+
+      const subTotal = base + addonsTotal;
+      let discountPct = 0;
+      if (guestCount >= 1000) discountPct = 8;
+      else if (guestCount >= 500) discountPct = 5;
+      const discountAmt = Math.round((subTotal * discountPct) / 100);
+
+      const afterDiscount = subTotal - discountAmt;
+      const gstEnabled = document.getElementById('gst-toggle').checked;
+      const gstAmt = gstEnabled ? Math.round(afterDiscount * 0.05) : 0;
+      const total = afterDiscount + gstAmt;
+
+      const avgPerPlate = total / guestCount;
+      const buffer = 15;
+      const lowPerPlate = Math.max(0, Math.round(avgPerPlate - buffer));
+      const highPerPlate = Math.round(avgPerPlate + buffer);
+      const lowTotal = Math.max(0, Math.round(total - buffer * guestCount));
+      const highTotal = Math.round(total + buffer * guestCount);
+
+      const dishes = DISHES.filter((d) => selectedDishIds.has(d.id)).map((d) => d.name);
+
+      return { tier, base, addonsTotal, addonDetails, discountPct, discountAmt, gstEnabled, gstAmt, total, lowPerPlate, highPerPlate, lowTotal, highTotal, dishes };
+    }
+
+    function updateQuote() {
+      const q = computeQuote();
+
+      document.getElementById('sum-event').textContent = selectedEvent;
+      document.getElementById('sum-tier').textContent = `${q.tier.name} (${formatINR(q.tier.rate)})`;
+      document.getElementById('sum-guests').textContent = `${guestCount.toLocaleString('en-IN')} guests`;
+      document.getElementById('sum-base').textContent = formatINR(q.base);
+      document.getElementById('sum-addons').textContent = formatINR(q.addonsTotal);
+
+      const discBadge = document.getElementById('volume-discount-badge');
+      const discRow = document.getElementById('sum-discount-row');
+      if (q.discountPct > 0) {
+        discBadge.classList.remove('hidden');
+        discBadge.textContent = `✓ ${q.discountPct}% sample volume discount applied (${guestCount >= 1000 ? '1,000+' : '500+'} guests)`;
+        discRow.classList.remove('hidden');
+        document.getElementById('sum-discount-label').textContent = `Volume Discount (${q.discountPct}%)`;
+        document.getElementById('sum-discount').textContent = '-' + formatINR(q.discountAmt);
+      } else {
+        discBadge.classList.add('hidden');
+        discRow.classList.add('hidden');
+      }
+
+      const gstRow = document.getElementById('sum-gst-row');
+      if (q.gstEnabled) {
+        gstRow.classList.remove('hidden');
+        document.getElementById('sum-gst').textContent = formatINR(q.gstAmt);
+      } else {
+        gstRow.classList.add('hidden');
+      }
+
+      document.getElementById('sum-dishes').textContent =
+        q.dishes.length > 0 ? q.dishes.join(', ') : 'None selected yet — add dishes from the menu gallery above if you like.';
+
+      document.getElementById('sum-per-plate').textContent = `${formatINR(q.lowPerPlate)} – ${formatINR(q.highPerPlate)}`;
+      document.getElementById('sum-total-range').textContent = `${formatINR(q.lowTotal)} – ${formatINR(q.highTotal)}`;
+    }
+
+    /* ---------- WHATSAPP MODAL & PRINT ---------- */
+    function buildWhatsAppMessage() {
+      const q = computeQuote();
+      const addonsText = q.addonDetails.length > 0
+        ? q.addonDetails.map((a) => `• ${a.label} (${formatINR(a.amount)})`).join('\n')
+        : 'None';
+      const dishesText = q.dishes.length > 0 ? q.dishes.join(', ') : 'Open to recommendations';
+
+      return `Namaskara Sridharmurthy sir / Shree Caterers team,
+
+I tried the instant quote calculator for an upcoming event in Mysuru. Here are my details:
+
+Event: ${selectedEvent}
+Menu Tier: ${q.tier.name} (Sample ${formatINR(q.tier.rate)}/plate)
+Guests: ${guestCount.toLocaleString('en-IN')}
+Add-ons:
+${addonsText}
+${q.discountPct > 0 ? `Volume Discount (Sample): -${formatINR(q.discountAmt)} (${q.discountPct}%)\n` : ''}${q.gstEnabled ? `Sample GST (5%): ${formatINR(q.gstAmt)}\n` : ''}Rough Estimate Shown: ${formatINR(q.lowTotal)} – ${formatINR(q.highTotal)} (${formatINR(q.lowPerPlate)}–${formatINR(q.highPerPlate)}/plate)
+Highlighted Dishes: ${dishesText}
+
+Could you please share date availability and your best final quotation?`;
+    }
+
+    function openWhatsAppModal() {
+      const msg = buildWhatsAppMessage();
+      document.getElementById('wa-preview-text').textContent = msg;
+      document.getElementById('wa-open-link').href = `https://wa.me/919845191017?text=${encodeURIComponent(msg)}`;
+      document.getElementById('modal-whatsapp').classList.remove('hidden');
+    }
+
+    function closeWhatsAppModal() {
+      document.getElementById('modal-whatsapp').classList.add('hidden');
+    }
+
+    function copyWhatsAppMessage() {
+      const text = document.getElementById('wa-preview-text').textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast('WhatsApp message copied!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('WhatsApp message copied!');
+      }
+    }
+
+    function printQuote() {
+      const q = computeQuote();
+      document.getElementById('print-date').textContent = 'Date: ' + new Date().toLocaleDateString('en-IN');
+      document.getElementById('print-event').textContent = selectedEvent;
+      document.getElementById('print-guests').textContent = guestCount.toLocaleString('en-IN') + ' guests';
+      document.getElementById('print-tier').textContent = `${q.tier.name} (${formatINR(q.tier.rate)}/plate)`;
+      document.getElementById('print-per-plate').textContent = `${formatINR(q.lowPerPlate)} – ${formatINR(q.highPerPlate)}`;
+      document.getElementById('print-total-range').textContent = `${formatINR(q.lowTotal)} – ${formatINR(q.highTotal)}`;
+      document.getElementById('print-dishes').textContent = q.dishes.length > 0 ? q.dishes.join(', ') : 'Standard tier spread';
+
+      const rows = [
+        `<tr class="border-b border-gold/20"><td class="py-2">Base Meal (${guestCount} × ${formatINR(q.tier.rate)})</td><td class="py-2 text-right font-semibold">${formatINR(q.base)}</td></tr>`,
+        ...q.addonDetails.map((a) => `<tr class="border-b border-gold/20"><td class="py-2">${a.label}</td><td class="py-2 text-right">${formatINR(a.amount)}</td></tr>`),
+      ];
+      if (q.discountPct > 0) {
+        rows.push(`<tr class="border-b border-gold/20 text-emeraldLeaf"><td class="py-2">Sample Volume Discount (${q.discountPct}%)</td><td class="py-2 text-right">-${formatINR(q.discountAmt)}</td></tr>`);
+      }
+      if (q.gstEnabled) {
+        rows.push(`<tr class="border-b border-gold/20"><td class="py-2">Sample GST (5%)</td><td class="py-2 text-right">${formatINR(q.gstAmt)}</td></tr>`);
+      }
+      document.getElementById('print-items').innerHTML = rows.join('');
+      window.print();
+    }
+
+    /* ---------- OWNER DATE & ADVANCE TRACKER (localStorage) ---------- */
+    const STORAGE_KEY = 'shree_caterers_demo_bookings_v1';
+    const DEFAULT_BOOKINGS = [
+      { id: 101, date: '2027-01-17', slot: 'Lunch', client: 'Sample Client A — Hebbal Hall', event: 'Wedding 1-Day', guests: 550, total: 148000, paid: 148000 },
+      { id: 102, date: '2027-01-24', slot: '2-Day', client: 'Sample Client B — Kuvempunagar Samudaya', event: 'Wedding 2-Day', guests: 850, total: 295000, paid: 120000 },
+      { id: 103, date: '2027-01-29', slot: 'Breakfast', client: 'Sample Client C — Vijayanagar Residence', event: 'Housewarming', guests: 180, total: 42000, paid: 0 },
+      { id: 104, date: '2027-02-07', slot: 'Lunch', client: 'Sample Client D — Bannimantap Mandapa', event: 'Wedding 1-Day', guests: 650, total: 182000, paid: 90000 },
+      { id: 105, date: '2027-02-14', slot: 'Dinner', client: 'Sample Client E — Gokulam Kalyana', event: 'Naming / Birthday', guests: 240, total: 64000, paid: 64000 },
+      { id: 106, date: '2027-02-21', slot: 'Lunch', client: 'Sample Client F — JP Nagar Hall', event: 'Wedding 1-Day', guests: 1000, total: 280000, paid: 50000 },
+    ];
+
+    let bookings = loadBookings();
+    let calMonthIdx = 0; // 0 = Jan 2027, 1 = Feb 2027
+    let selectedCalDate = '2027-01-24';
+
+    function loadBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_BOOKINGS));
+    }
+
+    function persistBookings() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+      } catch (e) {}
+    }
+
+    function getStatus(b) {
+      if (b.paid >= b.total) return { label: 'Paid', cls: 'bg-emeraldLight text-emeraldLeaf' };
+      if (b.paid > 0) return { label: 'Partial', cls: 'bg-goldLight text-maroon' };
+      return { label: 'Pending', cls: 'bg-[#F8DFDD] text-[#96281B]' };
+    }
+
+    function renderOwnerDashboard() {
+      // KPIs
+      const count = bookings.length;
+      const totalAgreed = bookings.reduce((s, b) => s + Number(b.total || 0), 0);
+      const totalPaid = bookings.reduce((s, b) => s + Number(b.paid || 0), 0);
+      const totalBalance = Math.max(0, totalAgreed - totalPaid);
+
+      document.getElementById('kpi-count').textContent = count;
+      document.getElementById('kpi-total').textContent = formatINR(totalAgreed);
+      document.getElementById('kpi-paid').textContent = formatINR(totalPaid);
+      document.getElementById('kpi-balance').textContent = formatINR(totalBalance);
+
+      renderCalendar();
+      renderCalendarDetail(selectedCalDate);
+      renderLedgerTable();
+    }
+
+    function setCalendarMonth(idx) {
+      calMonthIdx = idx;
+      document.getElementById('cal-jan').className = idx === 0
+        ? 'px-3 py-1 rounded-full text-xs font-semibold bg-maroon text-ivory'
+        : 'px-3 py-1 rounded-full text-xs font-semibold text-charcoal hover:text-maroon';
+      document.getElementById('cal-feb').className = idx === 1
+        ? 'px-3 py-1 rounded-full text-xs font-semibold bg-maroon text-ivory'
+        : 'px-3 py-1 rounded-full text-xs font-semibold text-charcoal hover:text-maroon';
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const year = 2027;
+      const month = calMonthIdx; // 0=Jan, 1=Feb
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById('calendar-grid');
+      const cells = [];
+
+      for (let i = 0; i < firstDay; i++) {
+        cells.push('<div class="h-11 sm:h-12"></div>');
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayBookings = bookings.filter((b) => b.date === iso);
+        let style = 'bg-ivory border-gold/25 text-charcoal hover:border-maroon/50';
+        if (dayBookings.length > 0) {
+          const allPaid = dayBookings.every((b) => b.paid >= b.total);
+          style = allPaid
+            ? 'bg-maroon text-ivory border-maroon'
+            : 'bg-gold text-ivory border-gold';
+        }
+        const selectedRing = iso === selectedCalDate ? 'ring-2 ring-emeraldLeaf ring-offset-1' : '';
+        cells.push(`
+          <button
+            onclick="selectCalDate('${iso}')"
+            class="h-11 sm:h-12 rounded-xl border text-xs sm:text-sm font-bold flex flex-col items-center justify-center transition ${style} ${selectedRing}"
+          >
+            <span>${d}</span>
+            ${dayBookings.length > 0 ? '<span class="w-1 h-1 rounded-full bg-ivory/90 mt-0.5"></span>' : ''}
+          </button>
+        `);
+      }
+      grid.innerHTML = cells.join('');
+    }
+
+    function selectCalDate(iso) {
+      selectedCalDate = iso;
+      renderCalendar();
+      renderCalendarDetail(iso);
+    }
+
+    function renderCalendarDetail(iso) {
+      const title = document.getElementById('cal-detail-title');
+      const body = document.getElementById('cal-detail-body');
+      if (!iso) {
+        title.textContent = 'Tap a date';
+        return;
+      }
+      const niceDate = new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', {
+        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+      });
+      title.textContent = niceDate;
+
+      const dayBookings = bookings.filter((b) => b.date === iso);
+      if (dayBookings.length === 0) {
+        body.innerHTML = '<p class="text-sm text-emeraldLeaf font-semibold">Open Date — Available for booking.</p><p class="text-xs text-muted mt-1">Click the button below to add a sample event on this date.</p>';
+        return;
+      }
+      body.innerHTML = dayBookings.map((b) => {
+        const st = getStatus(b);
+        const bal = Math.max(0, b.total - b.paid);
+        return `
+          <div class="bg-white rounded-xl border border-gold/30 p-3 mb-2.5 text-xs space-y-1">
+            <div class="flex justify-between items-center gap-2">
+              <span class="font-bold text-maroon">${b.slot} · ${b.event}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st.cls}">${st.label}</span>
+            </div>
+            <div class="font-semibold text-charcoal">${b.client}</div>
+            <div class="text-muted">${b.guests} guests · Agreed: ${formatINR(b.total)}</div>
+            <div class="flex justify-between pt-1 border-t border-gold/15">
+              <span class="text-emeraldLeaf font-semibold">Paid: ${formatINR(b.paid)}</span>
+              <span class="text-gold font-semibold">Due: ${formatINR(bal)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLedgerTable() {
+      const tbody = document.getElementById('ledger-tbody');
+      const sorted = [...bookings].sort((a, b) => a.date.localeCompare(b.date));
+      if (sorted.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-muted text-sm">No sample bookings yet. Click “+ Add Sample Booking” above.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = sorted.map((b) => {
+        const st = getStatus(b);
+        const bal = Math.max(0, b.total - b.paid);
+        const dStr = new Date(b.date + 'T00:00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        return `
+          <tr class="hover:bg-ivory/60 transition">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-semibold text-charcoal">${dStr}</div>
+              <div class="text-xs text-muted">${b.slot}</div>
+            </td>
+            <td class="py-3 px-4 font-medium text-charcoal">${b.client}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div>${b.event}</div>
+              <div class="text-xs text-muted">${b.guests} guests</div>
+            </td>
+            <td class="py-3 px-4 text-right font-semibold whitespace-nowrap">${formatINR(b.total)}</td>
+            <td class="py-3 px-4 text-right text-emeraldLeaf font-semibold whitespace-nowrap">${formatINR(b.paid)}</td>
+            <td class="py-3 px-4 text-right text-gold font-semibold whitespace-nowrap">${formatINR(bal)}</td>
+            <td class="py-3 px-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${st.cls}">${st.label}</span>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+              ${bal > 0 ? `<button onclick="recordPayment(${b.id})" class="px-2.5 py-1 rounded-lg bg-emeraldLight hover:bg-emeraldLeaf hover:text-ivory text-emeraldLeaf text-xs font-semibold transition">Record Payment</button>` : ''}
+              <button onclick="deleteBooking(${b.id})" class="px-2.5 py-1 rounded-lg bg-ivoryDark hover:bg-[#F8DFDD] text-muted hover:text-[#96281B] text-xs font-semibold transition">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function recordPayment(id) {
+      const b = bookings.find((x) => x.id === id);
+      if (!b) return;
+      const bal = Math.max(0, b.total - b.paid);
+      const add = Math.min(bal, bal > 25000 ? 25000 : bal);
+      b.paid += add;
+      persistBookings();
+      renderOwnerDashboard();
+      showToast(`Recorded ${formatINR(add)} sample payment`);
+    }
+
+    function deleteBooking(id) {
+      bookings = bookings.filter((x) => x.id !== id);
+      persistBookings();
+      renderOwnerDashboard();
+      showToast('Removed sample booking');
+    }
+
+    function resetSampleBookings() {
+      bookings = JSON.parse(JSON.stringify(DEFAULT_BOOKINGS));
+      persistBookings();
+      renderOwnerDashboard();
+      showToast('Sample bookings restored');
+    }
+
+    function openBookingModal(prefillDate) {
+      document.getElementById('bf-date').value = prefillDate || '2027-01-31';
+      document.getElementById('modal-booking').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('modal-booking').classList.add('hidden');
+    }
+
+    function saveNewBooking(e) {
+      e.preventDefault();
+      const date = document.getElementById('bf-date').value;
+      const slot = document.getElementById('bf-slot').value;
+      const client = document.getElementById('bf-client').value.trim();
+      const event = document.getElementById('bf-event').value;
+      const guests = Number(document.getElementById('bf-guests').value) || 200;
+      const total = Number(document.getElementById('bf-total').value) || 0;
+      const paid = Math.min(total, Math.max(0, Number(document.getElementById('bf-paid').value) || 0));
+
+      bookings.push({ id: Date.now(), date, slot, client, event, guests, total, paid });
+      persistBookings();
+      selectedCalDate = date;
+      if (date.startsWith('2027-02')) calMonthIdx = 1;
+      else if (date.startsWith('2027-01')) calMonthIdx = 0;
+
+      closeBookingModal();
+      document.getElementById('booking-form').reset();
+      renderOwnerDashboard();
+      showToast('Added sample booking to ledger');
+    }
+
+    /* ---------- INIT ---------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenuFilters();
+      renderMenuGrid();
+      renderEventTypes();
+      renderTiers();
+      renderAddons();
+      updateQuote();
+      renderOwnerDashboard();
+    });
+  </script>
+</body>
+</html>
